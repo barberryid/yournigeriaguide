@@ -18,5 +18,6 @@ Thumbs.db
 .vscode/
 *.swp
 
-# Raw source media (originals kept locally; optimised copies live in public/videos/)
+# Raw source media (originals kept locally; optimised copies live in public/videos/ and public/images/)
 new videos*/
+*new images/
