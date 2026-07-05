@@ -3,6 +3,13 @@ import { SITE } from '../data/site';
 
 const reviews = [
   {
+    name: 'Martin',
+    date: 'June 2026',
+    photo: '/images/reviews/martin-makoko-june-2026.jpg',
+    text: 'I had a great experience exploring Makoko with Benjamin on a custom tour focused on photography. He was extremely friendly, customer-oriented and genuinely interesting to talk to throughout the trip. He understood what I was looking for and helped make the experience both enjoyable and memorable. I would definitely recommend Benjamin to anyone looking for a knowledgeable and personable guide in Lagos.',
+    location: 'Visited Makoko',
+  },
+  {
     name: 'Dongyu L.',
     date: 'January 2025',
     photo: '/images/reviews/reviewer-asian.jpg',
@@ -34,7 +41,7 @@ const reviews = [
     </div>
 
     <!-- Review cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
       {reviews.map(r => (
         <article class="card-base p-8" aria-label={`Review by ${r.name}`}>
           <!-- Stars -->
