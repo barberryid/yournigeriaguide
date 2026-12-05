@@ -36,6 +36,28 @@ const photos = [
     caption: 'June 2026 photography tour',
     span: '',
   },
+  {
+    src: '/images/gallery/masquerade-visitors-1.jpg',
+    alt: 'A masquerade figure in white cloth and a blue lace-trimmed hat performs for travellers seated on a bench in Lagos',
+    caption: 'Masquerade performance: visitors watch a costumed figure up close',
+    span: 'row-span-2',
+    alwaysCaption: true,
+  },
+  {
+    src: '/images/gallery/masquerade-visitors-2.jpg',
+    alt: 'Travellers seated beside a white-draped masquerade figure wearing a blue hat and holding a wooden staff',
+    caption: 'Sitting down with the masquerade: a close encounter with local tradition',
+    span: 'row-span-2',
+    alwaysCaption: true,
+  },
+  {
+    video: '/videos/masquerade-video.mp4',
+    poster: '/images/gallery/masquerade-video-poster.jpg',
+    alt: 'Video of a masquerade figure dancing while travellers film and watch',
+    caption: 'Video: the masquerade dances while travellers film and watch',
+    span: 'row-span-2',
+    alwaysCaption: true,
+  },
 ];
 ---
 
@@ -55,17 +77,30 @@ const photos = [
 
     <!-- Gallery grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 auto-rows-[260px]">
-      {photos.map((p, i) => (
+      {photos.map((p) => (
         <div class={`relative overflow-hidden rounded-2xl group ${p.span}`}>
-          <img
-            src={p.src}
-            alt={p.alt}
-            loading="lazy"
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            onerror="this.onerror=null;this.parentElement.style.display='none';"
-          />
-          <!-- Caption overlay -->
-          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+          {p.video ? (
+            <video
+              class="w-full h-full object-cover bg-black"
+              controls
+              playsinline
+              preload="metadata"
+              poster={p.poster}
+              aria-label={p.alt}
+            >
+              <source src={p.video} type="video/mp4" />
+            </video>
+          ) : (
+            <img
+              src={p.src}
+              alt={p.alt}
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              onerror="this.onerror=null;this.parentElement.style.display='none';"
+            />
+          )}
+          <!-- Caption overlay (always visible on items flagged alwaysCaption; never blocks video controls) -->
+          <div class={`pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent transition-opacity duration-300 flex ${p.video ? 'items-start bg-gradient-to-b from-black/60 via-transparent to-transparent' : 'items-end'} p-4 ${p.alwaysCaption ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
             <span class="text-white text-sm font-semibold">{p.caption}</span>
           </div>
         </div>
