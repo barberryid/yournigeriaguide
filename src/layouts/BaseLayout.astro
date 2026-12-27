@@ -1,80 +1,48 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/playfair-display';
+import displayFont from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import { SITE } from '../data/site';
+import { structuredData, type PageInfo } from '../lib/structuredData';
+import { photo } from '../lib/photos';
 
 interface Props {
   title?: string;
   description?: string;
-  ogTitle?: string;
-  ogDescription?: string;
   ogImage?: string;
   ogImageAlt?: string;
   ogType?: string;
-  canonical?: string;
+  breadcrumb?: string;
+  faqs?: PageInfo['faqs'];
   preloadImage?: string;
+  noindex?: boolean;
 }
 
 const {
   title = SITE.title,
   description = SITE.description,
-  ogTitle,
-  ogDescription,
   ogImage = SITE.ogImage,
   ogImageAlt = SITE.ogImageAlt,
   ogType = 'website',
-  canonical,
-  preloadImage,
+  breadcrumb, faqs, preloadImage, noindex = false,
 } = Astro.props;
 
-// Build absolute, canonical URLs from the canonical domain.
-const canonicalURL = canonical ?? new URL(Astro.url.pathname, SITE.domain).href;
+const canonicalURL = new URL(Astro.url.pathname, SITE.domain).href;
 const ogImageURL = new URL(ogImage, SITE.domain).href;
-const resolvedOgTitle = ogTitle ?? title;
-const resolvedOgDescription = ogDescription ?? description;
-
-const businessSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': `${SITE.domain}/#business`,
-  name: SITE.name,
-  alternateName: 'Adebayo Benjamin Nigeria Guide',
-  url: SITE.siteUrl,
-  description:
-    'Private guiding service in Lagos and Nigeria with Adebayo Benjamin.',
-  image: ogImageURL,
-  telephone: SITE.phoneE164,
-  priceRange: '$$',
-  areaServed: [
-    { '@type': 'Country', name: 'Nigeria' },
-    { '@type': 'City', name: 'Lagos' },
-  ],
-  founder: { '@type': 'Person', name: SITE.guideFullName },
-  makesOffer: [
-    {
-      '@type': 'Offer',
-      name: 'Private guiding in Nigeria',
-      description: 'Private guide service for visitors to Lagos and Nigeria.',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Nigeria visa information and invitation letter support',
-      description:
-        'Practical Nigeria visa information and support with invitation letters for travellers who need them.',
-    },
-  ],
-  contactPoint: {
-    '@type': 'ContactPoint',
-    telephone: SITE.phoneE164,
-    contactType: 'customer service',
-    availableLanguage: ['English'],
-    areaServed: 'NG',
-  },
-};
+const hero = preloadImage && await photo(preloadImage);
+const schema = structuredData({ title, description, url: canonicalURL, image: ogImageURL, breadcrumb, faqs });
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    {hero && <link rel="preload" as="image" imagesrcset={hero.srcset} imagesizes="100vw" fetchpriority="high" />}
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-38X82ELZF7"></script>
     <script is:inline>
@@ -85,38 +53,29 @@ const businessSchema = {
       gtag('config', 'G-38X82ELZF7');
     </script>
 
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="keywords" content="Nigeria guide, Lagos guide, private guide Nigeria, Lagos tour guide, Nigeria travel guide, Adebayo Benjamin Nigeria guide, Nigeria visa information, Nigeria tourist e-Visa, Nigeria invitation letter" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'} />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:title" content={resolvedOgTitle} />
-    <meta property="og:description" content={resolvedOgDescription} />
-    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:image:alt" content={ogImageAlt} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={resolvedOgTitle} />
-    <meta name="twitter:description" content={resolvedOgDescription} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
 
-    <!-- Structured Data: LocalBusiness -->
-    <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
-
-    <title>{title}</title>
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-    {preloadImage && <link rel="preload" as="image" href={preloadImage} />}
+    {!noindex && <script type="application/ld+json" set:html={schema} />}
   </head>
   <body>
     <slot />

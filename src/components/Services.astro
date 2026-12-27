@@ -1,4 +1,5 @@
 ---
+import Photo from './Photo.astro';
 import { SITE } from '../data/site';
 
 const services = [
@@ -23,7 +24,7 @@ const services = [
   },
   {
     image: '/images/services/airport.jpg',
-    imageAlt: 'Airport arrival and first day help in Lagos, Nigeria',
+    imageAlt: 'Benjamin and a visitor on a rooftop overlooking Lagos',
     title: 'Airport Pickup & First-Day Help',
     subtitle: 'Arrive with confidence',
     description: 'Benjamin can help with airport arrival, transport, settling in, SIM card advice, money exchange guidance, and first-day logistics in Lagos.',
@@ -32,7 +33,7 @@ const services = [
   },
   {
     image: '/images/services/itinerary.jpg',
-    imageAlt: 'Custom Nigeria itinerary planning with Benjamin',
+    imageAlt: 'People paddling canoes between waterfront homes in Makoko, Lagos',
     title: 'Custom Nigeria Itinerary',
     subtitle: 'Plan your trip around your interests',
     description: 'Tell Benjamin your travel dates and what you want to experience. He can help shape a realistic plan around your budget and time in Nigeria.',
@@ -42,7 +43,7 @@ const services = [
   },
   {
     image: '/images/services/visa-invitation-letter.jpg',
-    imageAlt: 'Travel documents and passport for Nigeria visa information',
+    imageAlt: 'Open passports, travel documents and a watch on a map',
     imagePosition: 'object-[center_30%]', // portrait image — crop to passport area. Photo: Taryn Elliott via Pexels — pexels.com/photo/5405596
     title: 'Visa Information',
     subtitle: 'e-Visa and arrival preparation',
@@ -61,7 +62,7 @@ const services = [
     <div class="text-center mb-16">
       <div class="adire-divider mx-auto mb-6"></div>
       <h2 id="tours-heading" class="section-heading mb-4">
-        How Benjamin can help
+        Private tours and travel help in Nigeria
       </h2>
       <p class="section-subheading mx-auto">
         Whether you need a full-day guide, airport help, a custom itinerary, or visa support — Benjamin offers flexible private guiding across Nigeria.
@@ -74,8 +75,9 @@ const services = [
         <article class="card-base group flex flex-col" aria-label={s.title}>
           <!-- Image -->
           <div class="relative overflow-hidden aspect-[4/3]">
-            <img
+            <Photo
               src={s.image}
+              sizes="(min-width: 1280px) 384px, (min-width: 1024px) 32vw, (min-width: 768px) 48vw, 100vw"
               alt={s.imageAlt}
               loading="lazy"
               class={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${s.imagePosition ?? 'object-center'}`}

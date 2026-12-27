@@ -1,8 +1,9 @@
 ---
+import Photo from './Photo.astro';
 const photos = [
   {
     src: '/images/gallery/gallery-aerial.jpg',
-    alt: 'Aerial view of Makoko floating village — traditional wooden boats on the Lagos lagoon',
+    alt: 'Wooden boats carrying passengers between homes in Makoko on Lagos Lagoon',
     caption: 'Makoko, Lagos',
     span: 'lg:col-span-2 lg:row-span-2',
   },
@@ -20,7 +21,7 @@ const photos = [
   },
   {
     src: '/images/gallery/gallery-community.jpg',
-    alt: 'A Western traveller at a local community gathering in Lagos, Nigeria',
+    alt: 'A traveller with a group gathered in a hall in Lagos',
     caption: 'Community experiences',
     span: '',
   },
@@ -84,15 +85,16 @@ const photos = [
               class="w-full h-full object-cover bg-black"
               controls
               playsinline
-              preload="metadata"
+              preload="none"
               poster={p.poster}
               aria-label={p.alt}
             >
               <source src={p.video} type="video/mp4" />
             </video>
           ) : (
-            <img
-              src={p.src}
+            <Photo
+              src={p.src!}
+              sizes={p.span.includes("col-span-2") ? "(min-width: 1024px) 66vw, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
               alt={p.alt}
               loading="lazy"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

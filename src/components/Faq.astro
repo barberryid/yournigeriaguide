@@ -1,18 +1,5 @@
 ---
 import { SITE, FAQ } from '../data/site';
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: FAQ.map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.a,
-    },
-  })),
-};
 ---
 
 <section id="faq" class="py-20 lg:py-28 bg-white" aria-labelledby="faq-heading">
@@ -67,6 +54,4 @@ const faqSchema = {
       </a>
     </div>
   </div>
-
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </section>

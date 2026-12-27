@@ -6,11 +6,9 @@ import StickyWhatsApp from '../components/StickyWhatsApp.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { SITE } from '../data/site';
 
-const title =
-  'Nigeria Visa Information | Tourist e-Visa, Landing Card & Invitation Letter Help';
+const title = 'Nigeria Tourist e-Visa, Invitation Letters and Landing Cards';
 const description =
-  'Practical Nigeria visa information for travellers: tourist e-Visa documents, landing card, invitation letter help, arrival preparation and WhatsApp support from Benjamin in Lagos.';
-const canonical = `${SITE.domain}/nigeria-visa-invitation-letter/`;
+  'Check Nigeria tourist e-Visa documents, when an invitation letter is required and how to get a landing card. Find official Nigeria Immigration Service links.';
 
 const visaMessage =
   'Hello Benjamin, I am planning a trip to Nigeria. My travel dates are [dates]. My passport country is [country]. I arrive in [Lagos / Abuja / other city]. We are [number] travellers. Can you help me understand the practical visa and arrival details, including invitation letter support if needed?';
@@ -45,7 +43,7 @@ const documents = [
   },
   {
     title: 'Hotel booking or accommodation details',
-    body: 'Recent travellers used accommodation details matching their travel dates. If staying with a host, you may need host details instead.',
+    body: 'Use a hotel reservation for your dates or the address of your host in Nigeria, as requested for the F5A visa.',
   },
   {
     title: 'Inbound and outbound flight booking',
@@ -53,11 +51,11 @@ const documents = [
   },
   {
     title: 'Bank statements or evidence of funds',
-    body: 'Recent travellers reported uploading 6 months of bank statements. One report recommended showing at least USD 2,000 available, although the official portal may not publish a fixed minimum.',
+    body: 'The F5A checklist asks for a bank statement covering 180 days to show you can fund the visit. Check the official portal for any further instructions.',
   },
   {
     title: 'Invitation letter, where relevant',
-    body: 'For tourism, a letter may not always be required if you are using hotel bookings. Host-based stays, private guide arrangements or complex trips may make a clear support letter useful.',
+    body: 'The F5A tourism checklist does not list a general invitation letter. The F6A visa for visits to friends or family has separate host requirements.',
   },
 ];
 
@@ -80,7 +78,7 @@ const steps = [
   },
   {
     title: 'Watch for the approval email or portal update',
-    body: 'Some travellers received approval very quickly, but do not leave this until the last minute.',
+    body: 'Allow time to respond if immigration requests more information.',
   },
   {
     title: 'Read the visa document carefully',
@@ -118,9 +116,9 @@ const mistakes = [
   'Make sure your hotel booking and flight dates are consistent.',
   'Do not assume an invitation letter replaces a hotel booking or return ticket.',
   'Do not wait until the last minute, even though some travellers received quick approvals.',
-  'Do not forget the landing card.',
+  'Check the landing and exit card rules for the passport you travel on.',
   'Do not arrive without proof of accommodation and onward or return travel.',
-  'Do not rely only on cash or international cards after arrival; payment in Nigeria can be complicated.',
+  'Check payment options with your accommodation and transport providers before arrival.',
 ];
 
 const faqs = [
@@ -130,15 +128,15 @@ const faqs = [
   },
   {
     q: 'How long does the Nigeria e-Visa take?',
-    a: 'Recent traveller reports describe approvals ranging from a few hours to 1-2 working days, but this is not guaranteed. Apply early enough to allow for delays, document problems or nationality-specific requirements.',
+    a: 'Check processing information on the official e-Visa portal when you apply. Allow time for document checks and follow-up requests before travelling.',
   },
   {
     q: 'What documents do tourists usually need for the Nigeria e-Visa?',
-    a: 'Recent travellers report preparing a passport photo, passport data page, hotel booking or accommodation details, inbound and outbound flight booking, and 6 months of bank statements or evidence of funds. Check the official portal for the exact current requirements for your passport and visa type.',
+    a: 'For F5A tourism, prepare a passport valid for at least six months, a passport photo, proof of your return flight, accommodation or a host address, and a 180-day bank statement. Check the current official list, especially when travelling with children.',
   },
   {
     q: 'Do I need an invitation letter for Nigeria?',
-    a: 'Not every tourist will need an invitation letter, especially if they are applying with hotel bookings. However, an invitation or support letter may be useful if you are visiting with local arrangements, using a private guide, staying with a host, or need clearer documentation for your trip. It does not guarantee visa approval.',
+    a: 'The F5A tourism checklist lists a hotel reservation or host address. For an F6A visit to family or friends, your host must provide an invitation accepting immigration responsibility and the required identity documents. Check the checklist for your visa category.',
   },
   {
     q: 'What is the Nigeria landing card?',
@@ -150,40 +148,15 @@ const faqs = [
   },
 ];
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.a,
-    },
-  })),
-};
 
-const webpageSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: 'Nigeria Visa Information',
-  url: canonical,
-  description,
-  isPartOf: {
-    '@type': 'WebSite',
-    name: SITE.name,
-    url: SITE.siteUrl,
-  },
-};
 ---
 
 <BaseLayout
   title={title}
   description={description}
-  ogTitle={title}
-  ogDescription={description}
+  breadcrumb="Nigeria Visa Information"
+  faqs={faqs}
   ogType="article"
-  canonical={canonical}
 >
   <Header />
   <main>
@@ -199,18 +172,18 @@ const webpageSchema = {
         <div class="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div>
             <div class="adire-divider mb-6"></div>
-            <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-nigeria-sand">Tourist e-Visa, landing card and arrival help</p>
+            <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-nigeria-sand">Before you travel</p>
             <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-5">
-              Nigeria Visa Information
+              Nigeria tourist e-Visa and invitation letters
             </h1>
             <p class="text-white/85 text-lg leading-relaxed max-w-3xl mb-5">
-              Practical help with the Nigeria tourist e-Visa, landing card, invitation letter support and arrival preparation.
+              Check the <a href="#documents-heading" class="underline">tourist visa checklist</a>, find out <a href="#letter-heading" class="underline">when you need a letter</a> and prepare your <a href="#landing-heading" class="underline">landing and exit cards</a>.
             </p>
             <p class="text-white/75 text-base leading-relaxed max-w-3xl mb-5">
-              Most visitors now apply online through the official Nigeria e-Visa portal. The process can be quick when your documents are prepared correctly, but requirements can change and immigration officers may ask to see proof of your plans when you arrive.
+              Check which visa you need with Nigeria Immigration Service before booking travel.
             </p>
             <p class="text-white/75 text-base leading-relaxed max-w-3xl mb-8">
-              Benjamin can help you understand what practical travel details you may need for your Nigeria trip, including itinerary support, accommodation information, airport arrival help and invitation letter support where appropriate.
+              Benjamin can help you plan your itinerary, confirm tour details and arrange pickup in Lagos.
             </p>
             <div class="flex flex-col gap-3 sm:flex-row">
               <WhatsAppButton href={visaWhatsappUrl} label="Ask Benjamin on WhatsApp" className="btn-whatsapp px-7 py-4" />
@@ -253,14 +226,14 @@ const webpageSchema = {
         <div class="rounded-2xl border border-nigeria-clay/20 bg-nigeria-cream p-6 md:p-8 shadow-card">
           <div class="adire-divider mb-6"></div>
           <h2 id="quick-heading" class="font-display text-2xl md:text-3xl font-bold text-nigeria-charcoal mb-4">
-            Quick answer: what most tourists should prepare
+            What documents do I need for a Nigeria tourist visa?
           </h2>
           <div class="space-y-4 text-gray-700 leading-relaxed">
             <p>
-              For a Nigeria tourist e-Visa, recent travellers report preparing a passport photo, passport data page, hotel booking, inbound and outbound flight booking, and 6 months of bank statements or other evidence of funds.
+              The <a href="https://immigration.gov.ng/info-center/tourism-visa-f5a/" class="font-semibold underline">official F5A tourism visa checklist</a> lists a passport with at least six months left, a passport photo, a return ticket, a hotel reservation or host address, and a bank statement covering 180 days. Check the additional documents for children if you’re travelling as a family.
             </p>
             <p>
-              After receiving the visa, travellers should also complete the Nigeria landing card online before arrival and keep copies of the visa, landing card, accommodation booking and return or onward ticket ready for immigration.
+              For a visit to family or friends, read the <a class="font-semibold underline" href="#letter-heading">invitation and host document requirements</a>. Confirm the current rules for your passport before booking.
             </p>
           </div>
           <p class="mt-6 rounded-xl border-l-4 border-nigeria-clay bg-white p-4 text-sm leading-relaxed text-gray-700">
@@ -285,7 +258,7 @@ const webpageSchema = {
           <div class="card-base p-8">
             <div class="space-y-4 text-gray-600 leading-relaxed">
               <p>
-                Nigeria now has an online e-Visa process for many short-stay visitors. Recent traveller reports describe approvals ranging from a few hours to 1-2 working days when the application was complete, although this can vary by passport, visa type, workload and document quality.
+                Check the eligibility rules before starting an application. If you qualify for visa-free travel, the documents you need for entry may differ from the tourist visa checklist.
               </p>
               <p>
                 The application is made through the official Nigeria e-Visa portal. You create or log into an account, fill in your personal and travel details, upload the required documents, pay the fee if applicable, and wait for the visa document by email or through the portal.
@@ -345,7 +318,7 @@ const webpageSchema = {
         </div>
 
         <p class="mt-8 rounded-2xl bg-nigeria-cream p-5 text-sm leading-relaxed text-gray-700">
-          Recent traveller reports mentioned file-size limits, including documents needing to be under 1 MB. Compress files carefully so they remain readable.
+          Check the portal for file formats and upload limits. Make sure your passport details, dates and booking references remain legible after compression.
         </p>
       </div>
     </section>
@@ -380,10 +353,10 @@ const webpageSchema = {
           <div class="rounded-2xl bg-nigeria-deep p-8 text-white shadow-card">
             <p class="text-sm font-bold uppercase tracking-widest text-nigeria-sand mb-4">Before you fly</p>
             <h2 id="landing-heading" class="font-display text-3xl md:text-4xl font-bold mb-4">
-              Landing card before arrival
+              Nigeria landing and exit cards
             </h2>
             <p class="text-white/75 leading-relaxed mb-6">
-              Nigeria also uses an online landing and exit card system. The official Nigeria Immigration Service says landing and exit cards are mandatory for passengers entering or departing Nigeria.
+              Foreign visitors should complete a landing card for arrival and an exit card for departure. People travelling on a Nigerian passport are exempt, according to the <a href="https://lecard.immigration.gov.ng/faq" class="underline">official landing and exit card FAQ</a>.
             </p>
             <a
               href="https://lecard.immigration.gov.ng/"
@@ -398,7 +371,7 @@ const webpageSchema = {
           <div>
             <div class="adire-divider mb-6"></div>
             <p class="text-gray-600 leading-relaxed mb-5">
-              Recent traveller reports say the landing card can be completed shortly before travel and approval may be instant when the details are accepted. Complete it before you fly, save the confirmation, and keep it with your visa and travel documents.
+              The portal opens the landing card application 72 hours before arrival. Create an account and keep your passport, visa details where applicable and travel dates handy. Save the confirmation and arrange the corresponding exit card before departure.
             </p>
             <div class="rounded-2xl bg-nigeria-cream p-6">
               <p class="text-sm font-bold uppercase tracking-widest text-nigeria-clay mb-3">Official portal flow</p>
@@ -416,7 +389,7 @@ const webpageSchema = {
       <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-14">
           <div class="adire-divider mx-auto mb-6"></div>
-          <h2 id="arrival-heading" class="section-heading mb-4">At immigration: what to carry</h2>
+          <h2 id="arrival-heading" class="section-heading mb-4">What to carry at immigration</h2>
           <p class="section-subheading mx-auto">
             Keep your documents easy to access when you arrive in Nigeria.
           </p>
@@ -446,13 +419,13 @@ const webpageSchema = {
         <div class="grid gap-10 lg:grid-cols-2">
           <div>
             <div class="adire-divider mb-6"></div>
-            <h2 id="letter-heading" class="section-heading mb-4">When an invitation letter may help</h2>
+            <h2 id="letter-heading" class="section-heading mb-4">Do I need an invitation letter for Nigeria?</h2>
             <div class="space-y-4 text-gray-600 leading-relaxed">
               <p>
-                An invitation letter is not the same thing as a visa, and it does not guarantee approval or entry. However, it can sometimes help explain the practical purpose of your trip, especially if you are using a local host, arranging a private guide, or planning a custom itinerary.
+                <strong>Tourism (F5A).</strong> The <a href="https://immigration.gov.ng/info-center/tourism-visa-f5a/" class="font-semibold underline">tourism checklist</a> asks for a hotel reservation or a host address. It does not list a general invitation letter.
               </p>
               <p>
-                A good support letter should be clear, simple and truthful. It should match the details in your visa application, including your travel dates, where you plan to stay, your planned activities and local contact details.
+                <strong>Visiting family or friends (F6A).</strong> The <a href="https://immigration.gov.ng/info-center/visiting-single-entry-visa-f6a/" class="font-semibold underline">single-entry visiting visa checklist</a> requires a letter from the person inviting you. Your host must accept immigration responsibility and provide a copy of their Nigerian passport or, for a foreign resident, their residence permit.
               </p>
             </div>
           </div>
@@ -460,7 +433,7 @@ const webpageSchema = {
           <div class="rounded-2xl bg-nigeria-cream p-8">
             <p class="text-sm font-bold uppercase tracking-widest text-nigeria-clay mb-4">No guarantee</p>
             <p class="text-gray-700 leading-relaxed">
-              Benjamin can help you prepare practical travel details, but he cannot guarantee visa approval. The visa decision is made by Nigeria Immigration Service and the immigration authorities.
+              Benjamin can confirm your tour dates and itinerary. A tour confirmation cannot replace a required letter from your host or guarantee approval. Nigeria Immigration Service decides your application.
             </p>
           </div>
         </div>
@@ -568,6 +541,4 @@ const webpageSchema = {
   <Footer />
   <StickyWhatsApp />
 
-  <script type="application/ld+json" set:html={JSON.stringify(webpageSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </BaseLayout>

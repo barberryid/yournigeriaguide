@@ -1,4 +1,5 @@
 ---
+import Photo from '../components/Photo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -7,13 +8,9 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
 import ExperienceCard from '../components/ExperienceCard.astro';
 import { SITE } from '../data/site';
 
-const title = 'Things to Do in Nigeria | Lagos, Makoko, Badagry, Abuja & Local Guide Ideas';
+const title = 'Things to Do in Nigeria | Lagos, Day Trips and Festivals';
 const description =
-  'A practical guide to rewarding things to do in Nigeria, including Lagos, Makoko, Badagry, Abeokuta, Abuja, festivals, markets, food and private guide support with Benjamin.';
-const canonical = `${SITE.domain}/things-to-do/`;
-const ogTitle = 'Things to Do in Nigeria | Your Nigeria Guide';
-const ogDescription =
-  'Lagos, Makoko, Badagry, Abeokuta, Abuja, festivals, food, markets and practical private-guide ideas for Nigeria.';
+  'Explore Lagos markets, visit Badagry and Olumo Rock, or plan a festival trip to Kano. Compare stops and put together a day in Lagos with a local guide.';
 const ogImage = '/images/things-to-do-nigeria/balogun-market-lagos.webp';
 const ogImageAlt = 'A busy street scene at Balogun Market on Lagos Island, Nigeria';
 
@@ -124,7 +121,6 @@ const experiences = [
     alt: 'The Point of No Return site in Badagry, Lagos State',
     credit: {
       author: 'Agbebiyi Adekunle (Tadek Photography)',
-      authorUrl: 'https://commons.wikimedia.org/wiki/User:Tadek_Photography',
       source: 'https://commons.wikimedia.org/wiki/File:Point_of_no_return_Badagry.jpg',
       ...commons.ccBySa40,
     },
@@ -168,7 +164,6 @@ const experiences = [
     alt: 'The Olusegun Obasanjo Presidential Library in Abeokuta',
     credit: {
       author: 'AVA MULTIMEDIA',
-      authorUrl: 'https://commons.wikimedia.org/wiki/User:AVAMULTIMEDIA1',
       source: 'https://commons.wikimedia.org/wiki/File:Olusegun_Obasanjo_Presidential_Library._Kuto_Abeokuta.jpg',
       ...commons.ccBySa40,
     },
@@ -286,30 +281,30 @@ const categories = [
     id: 'lagos',
     eyebrow: 'The big city',
     label: 'Lagos',
-    title: 'Lagos, unfiltered',
+    title: 'Things to do in Lagos',
     blurb:
       'Loud, creative and relentless — Nigeria\'s biggest city rewards anyone who shows up curious. These are the Lagos stops worth your time, and the local know-how that makes them work.',
   },
   {
     id: 'day-trips',
     eyebrow: 'Beyond the gridlock',
-    label: 'Day Trips',
-    title: 'Beyond the city',
+    label: 'Beyond Lagos',
+    title: 'Day trips from Lagos and a visit to Abuja',
     blurb:
-      'Trade traffic for granite hills, heritage towns and the planned calm of Abuja. Each of these sits a drive away from Lagos and reveals a different Nigeria.',
+      'Set aside a day from Lagos for Badagry or Abeokuta. Plan Abuja as a separate stop on your Nigeria itinerary, with time for the National Mosque and the city’s markets.',
   },
   {
     id: 'festivals',
     eyebrow: 'Once-a-year spectacle',
     label: 'Festivals',
-    title: 'Festivals & spectacle',
+    title: 'Kano Durbar and Ojude Oba festivals',
     blurb:
       'Few things on earth match a Nigerian festival in full flow — horses, royalty, colour and sound. Time your trip right and these become the centrepiece.',
   },
 ];
 
 const stats = [
-  { value: '11', label: 'Curated experiences' },
+  { value: experiences.length, label: 'Curated experiences' },
   { value: '5+', label: 'Cities & regions' },
   { value: '2', label: 'Major festivals' },
   { value: '1', label: 'Trusted local guide' },
@@ -339,15 +334,6 @@ const sampleDay = [
   },
 ];
 
-// Split a "Label: value" fact into its parts for nicer rendering.
-const splitFact = (fact) => {
-  const i = fact.indexOf(':');
-  if (i === -1) return { label: '', value: fact };
-  return { label: fact.slice(0, i).trim(), value: fact.slice(i + 1).trim() };
-};
-
-const slug = (text) => text.toLowerCase().replaceAll(' ', '-');
-
 const lagosItems = experiences.filter((e) => e.category === 'lagos');
 const featuredExperience = lagosItems.find((e) => e.featured);
 const lagosRest = lagosItems.filter((e) => !e.featured);
@@ -360,14 +346,14 @@ const festivalMeta = categories.find((c) => c.id === 'festivals');
 
 const sectionNav = [
   { id: 'lagos', label: 'Lagos' },
-  { id: 'day-trips', label: 'Day Trips' },
+  { id: 'day-trips', label: 'Beyond Lagos' },
   { id: 'festivals', label: 'Festivals' },
   { id: 'plan-a-day', label: 'Sample Day' },
   { id: 'plan', label: 'Before You Go' },
   { id: 'faq', label: 'FAQ' },
 ];
 
-const featuredFacts = featuredExperience
+const featuredFacts =  featuredExperience
   ? featuredExperience.facts.map((f) => {
       const i = f.indexOf(':');
       return i === -1 ? { label: '', value: f } : { label: f.slice(0, i).trim(), value: f.slice(i + 1).trim() };
@@ -434,56 +420,26 @@ const faqs = [
   },
 ];
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: SITE.siteUrl,
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Things to Do in Nigeria',
-      item: canonical,
-    },
-  ],
-};
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.a,
-    },
-  })),
-};
 ---
 
 <BaseLayout
   title={title}
   description={description}
-  ogTitle={ogTitle}
-  ogDescription={ogDescription}
+  breadcrumb="Things to Do in Nigeria"
+  faqs={faqs}
   ogImage={ogImage}
   ogImageAlt={ogImageAlt}
   ogType="article"
-  canonical={canonical}
   preloadImage="/images/hero/lagos-boat-travellers.jpg"
 >
   <Header />
   <main>
     <!-- HERO -->
     <section class="relative isolate flex min-h-[90vh] items-end overflow-hidden" aria-label="Page introduction">
-      <img
+      <Photo
         src="/images/hero/lagos-boat-travellers.jpg"
+        sizes="100vw"
         alt="Travellers exploring the Lagos waterfront by boat with a local guide"
         fetchpriority="high"
         class="absolute inset-0 -z-10 h-full w-full object-cover object-center"
@@ -508,7 +464,7 @@ const faqSchema = {
         </h1>
 
         <p class="mb-9 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">
-          From Lagos markets and lagoon communities to heritage day trips and once-a-year festivals — an honest, curated guide to what is genuinely worth your time, and how to do it well with someone local.
+          Choose from {experiences.length} experiences across Nigeria, from a morning at Balogun Market to a day exploring Badagry’s history. Start with the Lagos stops below or jump to the <a href="#plan-a-day" class="underline underline-offset-4">one-day Lagos itinerary</a>.
         </p>
 
         <div class="mb-12 flex flex-col gap-4 sm:flex-row">
@@ -550,7 +506,7 @@ const faqSchema = {
     </nav>
 
     <!-- LAGOS -->
-    <section id="lagos" class="scroll-mt-32 bg-white py-20 lg:py-28" aria-labelledby="lagos-heading">
+    <section id="lagos" class="scroll-mt-14 bg-white py-20 lg:py-28" aria-labelledby="lagos-heading">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="reveal mb-12 max-w-3xl lg:mb-16">
           <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-nigeria-clay">{lagosMeta.eyebrow}</p>
@@ -561,11 +517,11 @@ const faqSchema = {
         {featuredExperience && (
           <article class="reveal group mb-8 grid overflow-hidden rounded-3xl shadow-card transition-shadow duration-300 hover:shadow-card-hover lg:grid-cols-2">
             <div class="relative min-h-[280px] overflow-hidden lg:min-h-[420px]">
-              <img
+              <Photo
                 src={featuredExperience.image}
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 alt={featuredExperience.alt}
                 loading="lazy"
-                decoding="async"
                 class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent lg:bg-gradient-to-r"></div>
@@ -603,7 +559,7 @@ const faqSchema = {
     </section>
 
     <!-- DAY TRIPS -->
-    <section id="day-trips" class="scroll-mt-32 bg-nigeria-cream py-20 lg:py-28" aria-labelledby="day-trips-heading">
+    <section id="day-trips" class="scroll-mt-14 bg-nigeria-cream py-20 lg:py-28" aria-labelledby="day-trips-heading">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="reveal mb-12 max-w-3xl lg:mb-16">
           <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-nigeria-clay">{dayTripMeta.eyebrow}</p>
@@ -622,7 +578,7 @@ const faqSchema = {
     </section>
 
     <!-- FESTIVALS (dark band) -->
-    <section id="festivals" class="relative scroll-mt-32 overflow-hidden bg-nigeria-charcoal py-20 lg:py-28" aria-labelledby="festivals-heading">
+    <section id="festivals" class="relative scroll-mt-14 overflow-hidden bg-nigeria-charcoal py-20 lg:py-28" aria-labelledby="festivals-heading">
       <div class="absolute inset-0 bg-adire-pattern opacity-[0.07]" aria-hidden="true"></div>
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="reveal mb-12 max-w-3xl lg:mb-16">
@@ -642,11 +598,11 @@ const faqSchema = {
     </section>
 
     <!-- SAMPLE DAY TIMELINE -->
-    <section id="plan-a-day" class="scroll-mt-32 bg-white py-20 lg:py-28" aria-labelledby="sample-day-heading">
+    <section id="plan-a-day" class="scroll-mt-14 bg-white py-20 lg:py-28" aria-labelledby="sample-day-heading">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="reveal mb-14 max-w-3xl">
           <div class="adire-divider mb-6"></div>
-          <h2 id="sample-day-heading" class="section-heading mb-4">How a Lagos day comes together</h2>
+          <h2 id="sample-day-heading" class="section-heading mb-4">A one-day Lagos itinerary</h2>
           <p class="section-subheading">
             You do not book individual tickets and hope it flows. Here is how the right stops can stack into one well-paced day — adjusted entirely to your interests and energy.
           </p>
@@ -675,12 +631,12 @@ const faqSchema = {
     </section>
 
     <!-- PLANNING / BEFORE YOU GO -->
-    <section id="plan" class="relative scroll-mt-32 overflow-hidden bg-nigeria-sand py-20 lg:py-28" aria-labelledby="planning-heading">
+    <section id="plan" class="relative scroll-mt-14 overflow-hidden bg-nigeria-sand py-20 lg:py-28" aria-labelledby="planning-heading">
       <div class="absolute inset-0 bg-adire-pattern opacity-30 pointer-events-none" aria-hidden="true"></div>
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="reveal mb-14 max-w-3xl">
           <div class="adire-divider mb-6"></div>
-          <h2 id="planning-heading" class="section-heading mb-4">Know before you go</h2>
+          <h2 id="planning-heading" class="section-heading mb-4">Planning your trip to Nigeria</h2>
           <p class="section-subheading">
             Nigeria can be warm, generous and memorable, but it works best when the practical parts are handled early.
           </p>
@@ -726,7 +682,7 @@ const faqSchema = {
       </div>
     </section>
 
-    <section id="faq" class="scroll-mt-32 py-20 lg:py-28 bg-nigeria-cream" aria-labelledby="faq-heading">
+    <section id="faq" class="scroll-mt-14 py-20 lg:py-28 bg-nigeria-cream" aria-labelledby="faq-heading">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
           <div class="adire-divider mx-auto mb-6"></div>
@@ -763,8 +719,6 @@ const faqSchema = {
   <Footer />
   <StickyWhatsApp />
 
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <script>
     // Enable the JS-gated reveal styles. Without this class, content shows normally.

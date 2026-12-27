@@ -5,6 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -22,7 +23,7 @@
 
 @layer components {
   .btn-whatsapp {
-    @apply inline-flex items-center gap-3 bg-nigeria-whatsapp text-white font-semibold px-6 py-3 rounded-full shadow-whatsapp hover:bg-green-500 hover:shadow-lg transition-all duration-200 active:scale-95 focus-visible:outline-nigeria-fresh;
+    @apply inline-flex items-center gap-3 bg-nigeria-whatsapp text-nigeria-charcoal font-semibold px-6 py-3 rounded-full shadow-whatsapp hover:bg-green-500 hover:shadow-lg transition-all duration-200 active:scale-95 focus-visible:outline-nigeria-fresh;
   }
 
   .btn-outline {
@@ -30,7 +31,7 @@
   }
 
   .btn-whatsapp-sm {
-    @apply inline-flex items-center gap-2 bg-nigeria-whatsapp text-white font-semibold px-4 py-2 rounded-full text-sm shadow-whatsapp hover:bg-green-500 transition-all duration-200 active:scale-95;
+    @apply inline-flex items-center gap-2 bg-nigeria-whatsapp text-nigeria-charcoal font-semibold px-4 py-2 rounded-full text-sm shadow-whatsapp hover:bg-green-500 transition-all duration-200 active:scale-95;
   }
 
   .section-heading {

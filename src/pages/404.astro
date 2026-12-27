@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<BaseLayout noindex title="Page not found | Your Nigeria Guide" description="Find a private guide in Lagos or browse things to do in Nigeria.">
+  <Header />
+  <main class="bg-nigeria-deep bg-adire-pattern text-white text-center px-6 pt-40 pb-24">
+    <p class="font-semibold text-nigeria-sand">404</p>
+    <h1 class="font-display text-4xl font-bold my-5">Page not found</h1>
+    <p class="mb-8">Check the address or use one of these links to plan your trip.</p>
+    <nav aria-label="Travel planning" class="flex flex-wrap justify-center gap-6 underline underline-offset-4">
+      <a href="/">Your Nigeria Guide</a>
+      <a href="/lagos-private-guide/">Private tours in Lagos</a>
+      <a href="/things-to-do/">Things to do in Nigeria</a>
+      <a href="/contact/">Contact Benjamin</a>
+    </nav>
+  </main>
+  <Footer />
+</BaseLayout>

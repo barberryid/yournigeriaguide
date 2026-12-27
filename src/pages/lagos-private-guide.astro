@@ -1,4 +1,5 @@
 ---
+import Photo from '../components/Photo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -6,9 +7,9 @@ import StickyWhatsApp from '../components/StickyWhatsApp.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { SITE } from '../data/site';
 
-const title = 'Lagos Private Guide | Lagos Tours with Benjamin';
+const title = 'Private Tour Guide in Lagos, Nigeria | Adebayo Benjamin';
 const description =
-  'Book a private Lagos guide with Adebayo Benjamin. Get help with Lagos tours, arrival logistics, local transport, markets, food, beaches, and custom sightseeing in Nigeria.';
+  `Explore Lagos with Adebayo Benjamin for ${SITE.price}. Choose markets, food, art or a boat trip. Ask for a separate quote for transport or airport pickup.`;
 
 const helps = [
   {
@@ -38,22 +39,22 @@ const tourVideos = [
   {
     src: '/videos/lagos-group-tour-2.mp4',
     orientation: 'landscape',
-    caption: 'Cruising through the heart of Lagos by water — relaxed, well-organised, and full of the local moments visitors come for, with Benjamin guiding every step of the way.',
+    caption: 'Two boats carrying visitors pass each other on a narrow Lagos waterway.',
   },
   {
     src: '/videos/lagos-group-tour-3.mp4',
     orientation: 'portrait',
-    caption: 'Benjamin’s own private vehicle — newly added to the service so he can take care of your guiding and comfortable, door-to-door transport together on one simple trip.',
+    caption: 'The car Benjamin uses for private trips in Lagos. Ask about transport costs when planning your route.',
   },
   {
     src: '/videos/lagos-group-tour-seme-border-1.mp4',
     orientation: 'landscape',
-    caption: 'Another video shared from the June 2026 group tour as the trip moved toward its final Lagos day.',
+    caption: 'Visitors walk between rows of metal sculptures in an outdoor gallery in Lagos.',
   },
   {
     src: '/videos/lagos-group-tour-seme-border-2.mp4',
     orientation: 'landscape',
-    caption: 'Benjamin keeping the group moving smoothly before taking them onward to the Seme border.',
+    caption: 'Inside the gallery, the group stops to look at paintings and textiles.',
   },
   {
     src: '/videos/lagos-group-final-with-benjamin.mp4',
@@ -65,45 +66,51 @@ const tourVideos = [
 const tourPhotos = [
   {
     src: '/images/lagos-private-guide/lagos-group-tour-seme-border-landscape.jpeg',
-    alt: 'Visitors on Benjamin\'s June 2026 Lagos group tour',
+    alt: 'Tour group in front of a painting of women in colourful headwraps in Lagos',
     orientation: 'landscape',
-    caption: 'A fresh moment from the June 2026 Lagos group tour with Benjamin and his visitors.',
+    caption: 'A stop at an art gallery during the June 2026 tour of Lagos.',
   },
   {
     src: '/images/lagos-private-guide/lagos-group-tour-seme-border-portrait.jpeg',
-    alt: 'Benjamin with visitors during the June 2026 Lagos group tour',
+    alt: 'Benjamin and a visitor standing in front of a winged sculpture',
     orientation: 'portrait',
     objectPosition: '50% 28%',
-    caption: 'Another group-tour update from the same Lagos trip, captured before the final travel days.',
+    caption: 'Benjamin and a visitor beside a winged sculpture at the gallery.',
   },
   {
     src: '/images/lagos-private-guide/lagos-group-final-1.jpeg',
-    alt: 'Final June 2026 Lagos group picture with Benjamin',
+    alt: 'The Lagos tour group gathered beside the pool at The Blowfish',
     objectPosition: '50% 50%',
     caption: 'The final group picture with Benjamin from the June 2026 Lagos tour.',
   },
   {
     src: '/images/lagos-private-guide/lagos-group-final-2.jpeg',
-    alt: 'Visitors gathered with Benjamin during the final Lagos group tour picture',
+    alt: 'Group portrait by the pool and painted walls at The Blowfish in Lagos',
     objectPosition: '50% 50%',
     caption: 'A final group-tour moment with Benjamin and the visitors before the journey continued.',
   },
   {
     src: '/images/lagos-private-guide/lagos-group-final-3.jpeg',
-    alt: 'Benjamin and tour visitors posing together in Lagos',
+    alt: 'Tour group reflected in the blue water of the hotel pool in Lagos',
     objectPosition: '50% 50%',
     caption: 'Benjamin with the group during the closing moments of the Lagos tour.',
   },
   {
     src: '/images/lagos-private-guide/lagos-group-final-4.jpeg',
-    alt: 'June 2026 Lagos tour group with Benjamin',
+    alt: 'Close view of the travellers lining up for a group photo in Lagos',
     objectPosition: '50% 50%',
     caption: 'Another final group picture from Benjamin\'s June 2026 Lagos tour.',
   },
 ];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumb="Lagos Private Guide"
+  ogImage="/images/lagos-private-guide/lagos-group-final-1.jpeg"
+  ogImageAlt="Adebayo Benjamin and visitors on a group tour in Lagos"
+>
   <Header />
   <main>
     <!-- Hero band -->
@@ -117,10 +124,10 @@ const tourPhotos = [
         </nav>
         <div class="adire-divider mb-6"></div>
         <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-5">
-          Private guide in Lagos, Nigeria
+          Private tour guide in Lagos, Nigeria
         </h1>
         <p class="text-white/80 text-lg leading-relaxed max-w-2xl mb-8">
-          Explore Lagos with Adebayo Benjamin, a trusted local private guide. From Lagos day tours and airport arrival help to markets, food, beaches, and custom sightseeing, Benjamin helps you experience the city with confidence. The easiest way to plan is on WhatsApp.
+          Adebayo Benjamin charges <a href="#price-heading" class="underline underline-offset-4">{SITE.price}</a> to guide you around Lagos. Choose the places you want to visit and tell him where you’re staying. He’ll suggest a route and quote separately for transport.
         </p>
         <WhatsAppButton label="Plan your Lagos trip on WhatsApp" />
       </div>
@@ -148,21 +155,27 @@ const tourPhotos = [
       </div>
     </section>
 
+    <section class="bg-nigeria-cream py-16" aria-labelledby="route-heading">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <h2 id="route-heading" class="section-heading mb-6">What can you see in one day in Lagos?</h2>
+        <div class="space-y-5 leading-relaxed text-gray-700">
+          <p>Start with one place you really want to see. Send Benjamin your hotel area and the time you need to be back. Lagos traffic can make the distance between stops more important than the number of sights on your list.</p>
+          <p><strong>Markets and food.</strong> Walk through Balogun Market on Lagos Island, then stop for lunch nearby. Ask Benjamin where to try jollof rice and plantain and which stalls welcome photos.</p>
+          <p><strong>Art and the waterfront.</strong> Start at Nike Art Gallery in Lekki and leave time for a meal by the water. If you’re interested in a boat visit to Makoko, ask Benjamin to check with local contacts about permission and timing before adding it to your route.</p>
+          <p>Browse <a class="font-semibold text-nigeria-deep underline" href="/things-to-do/#lagos">Lagos sights and experiences</a> or see a <a class="font-semibold text-nigeria-deep underline" href="/things-to-do/#plan-a-day">sample day in Lagos</a>. When you’re ready, <a class="font-semibold text-nigeria-deep underline" href="/contact/">send Benjamin your travel dates</a>.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Recent group tour videos -->
     <section class="py-20 lg:py-28 bg-nigeria-sand relative overflow-hidden" aria-labelledby="tour-heading">
       <div class="absolute inset-0 bg-adire-pattern opacity-30 pointer-events-none" aria-hidden="true"></div>
       <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-14">
           <div class="adire-divider mx-auto mb-6"></div>
-          <h2 id="tour-heading" class="section-heading mb-4">Fresh from a recent Lagos group tour</h2>
+          <h2 id="tour-heading" class="section-heading mb-4">A Lagos group tour with Benjamin</h2>
           <p class="section-subheading mx-auto">
-            In June 2026, Benjamin led a memorable group tour for <strong>66 visitors</strong> across Lagos. Here are a few moments straight from the trip — including his newly added private vehicle — and the same warm, well-organised guiding you can look forward to on your own private tour.
-          </p>
-          <p class="max-w-3xl mx-auto mt-5 text-base md:text-lg text-gray-700 leading-relaxed">
-            In Benjamin's update from the road, he shared another video taken that day: tomorrow was the group's last Lagos tour day, and the following day he would take them back to the Seme border.
-          </p>
-          <p class="max-w-3xl mx-auto mt-4 text-base md:text-lg text-gray-700 leading-relaxed">
-            This is the final group picture and video with Benjamin.
+            In June 2026, Benjamin guided <strong>66 visitors</strong> in Lagos. See the group on the lagoon, the vehicle Benjamin uses for private trips and the final stops before the group travelled to the Seme border.
           </p>
         </div>
 
@@ -170,22 +183,22 @@ const tourPhotos = [
         <figure class="card-base overflow-hidden mb-6" data-photo-carousel>
           <div class="relative overflow-hidden bg-gray-100">
             <div class="flex transition-transform duration-300 ease-out" data-carousel-track>
-              {tourPhotos.map((photo, index) => (
+              {tourPhotos.map((photo) => (
                 <div class="min-w-full" data-carousel-slide data-carousel-caption-text={photo.caption}>
-                  <img
+                  <Photo
                     src={photo.src}
+                    sizes="(min-width: 1024px) 960px, 100vw"
                     alt={photo.alt}
                     class="w-full aspect-[4/3] md:aspect-[16/9] object-cover"
                     style={photo.objectPosition ? `object-position: ${photo.objectPosition};` : undefined}
-                    loading={index === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
+                    loading="lazy"
                   />
                 </div>
               ))}
             </div>
             <button
               type="button"
-              class="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/90 text-nigeria-charcoal shadow-md hover:bg-white focus:outline-none focus:ring-2 focus:ring-nigeria-green"
+              class="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/90 text-nigeria-charcoal shadow-md hover:bg-white focus:outline-none focus:ring-2 focus:ring-nigeria-deep"
               aria-label="Previous tour photo"
               data-carousel-prev
             >
@@ -193,7 +206,7 @@ const tourPhotos = [
             </button>
             <button
               type="button"
-              class="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/90 text-nigeria-charcoal shadow-md hover:bg-white focus:outline-none focus:ring-2 focus:ring-nigeria-green"
+              class="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/90 text-nigeria-charcoal shadow-md hover:bg-white focus:outline-none focus:ring-2 focus:ring-nigeria-deep"
               aria-label="Next tour photo"
               data-carousel-next
             >
@@ -207,8 +220,8 @@ const tourPhotos = [
                 <button
                   type="button"
                   class:list={[
-                    'h-2.5 w-2.5 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-nigeria-green',
-                    index === 0 ? 'bg-nigeria-green' : 'bg-gray-300',
+                    'h-2.5 w-2.5 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-nigeria-deep',
+                    index === 0 ? 'bg-nigeria-deep' : 'bg-gray-300',
                   ]}
                   aria-label={`Show tour photo ${index + 1}`}
                   aria-current={index === 0 ? 'true' : 'false'}
@@ -226,7 +239,9 @@ const tourPhotos = [
               <video
                 class="w-full aspect-video bg-black"
                 controls
-                preload="metadata"
+                preload="none"
+                poster={v.src.replace("/videos/", "/images/lagos-private-guide/").replace(".mp4", "-poster.jpg")}
+                aria-label={v.caption}
                 playsinline
               >
                 <source src={v.src} type="video/mp4" />
@@ -245,7 +260,9 @@ const tourPhotos = [
                 class="w-full bg-black"
                 style="aspect-ratio: 478 / 850;"
                 controls
-                preload="metadata"
+                preload="none"
+                poster={v.src.replace("/videos/", "/images/lagos-private-guide/").replace(".mp4", "-poster.jpg")}
+                aria-label={v.caption}
                 playsinline
               >
                 <source src={v.src} type="video/mp4" />
@@ -266,12 +283,12 @@ const tourPhotos = [
     <section class="py-16 bg-white relative overflow-hidden" aria-labelledby="price-heading">
       <div class="absolute inset-0 bg-adire-pattern opacity-30 pointer-events-none" aria-hidden="true"></div>
       <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 id="price-heading" class="section-heading mb-4">Simple daily pricing</h2>
+        <h2 id="price-heading" class="section-heading mb-4">How much does a Lagos tour cost?</h2>
         <p class="text-gray-700 text-lg leading-relaxed">
-          Benjamin's guiding fee is <strong>USD 50 per day</strong>. Extra costs such as transport, meals, entrance fees, accommodation, and special activities are separate. Message Benjamin with your dates, group size, and plans so he can explain what to expect.
+          Benjamin's guiding fee is <strong>{SITE.price}</strong>. Extra costs such as transport, meals, entrance fees, accommodation, and special activities are separate. Message Benjamin with your dates, group size, and plans so he can explain what to expect.
         </p>
         <p class="text-gray-700 text-lg leading-relaxed mt-5">
-          <strong>New for your trip:</strong> Benjamin now runs his own private vehicle, so on many tours he can take care of guiding and comfortable, reliable transport together in one simple arrangement — no haggling with taxis or working out routes yourself. Ask him for a combined guiding-and-transport rate for your group.
+          Benjamin has a private vehicle. If you’d like him to drive as well as guide, send your group size, pickup point and preferred stops for a combined quote.
         </p>
       </div>
     </section>
@@ -299,8 +316,8 @@ const tourPhotos = [
 
 <script>
   document.querySelectorAll('[data-photo-carousel]').forEach((carousel) => {
-    const track = carousel.querySelector('[data-carousel-track]');
-    const slides = Array.from(carousel.querySelectorAll('[data-carousel-slide]'));
+    const track = carousel.querySelector<HTMLElement>('[data-carousel-track]');
+    const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
     const caption = carousel.querySelector('[data-carousel-caption]');
     const dots = Array.from(carousel.querySelectorAll('[data-carousel-dot]'));
     const prev = carousel.querySelector('[data-carousel-prev]');
@@ -319,13 +336,13 @@ const tourPhotos = [
 
       dots.forEach((dot, index) => {
         const isActive = index === activeIndex;
-        dot.classList.toggle('bg-nigeria-green', isActive);
+        dot.classList.toggle('bg-nigeria-deep', isActive);
         dot.classList.toggle('bg-gray-300', !isActive);
         dot.setAttribute('aria-current', isActive ? 'true' : 'false');
       });
     };
 
-    const showSlide = (index) => {
+    const showSlide = (index: number) => {
       activeIndex = (index + slides.length) % slides.length;
       updateCarousel();
     };

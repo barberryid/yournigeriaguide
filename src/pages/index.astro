@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { FAQ } from '../data/site';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import WhatsAppStrip from '../components/WhatsAppStrip.astro';
@@ -15,7 +16,7 @@ import Footer from '../components/Footer.astro';
 import StickyWhatsApp from '../components/StickyWhatsApp.astro';
 ---
 
-<BaseLayout preloadImage="/images/hero/benjamin-rooftop.jpg">
+<BaseLayout faqs={FAQ} preloadImage="/images/hero/benjamin-rooftop.jpg">
   <Header />
   <main>
     <Hero />

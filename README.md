@@ -6,7 +6,7 @@ Astro static website for [yournigeriaguide.com](https://www.yournigeriaguide.com
 
 - Astro static site generation (`output: 'static'`)
 - Tailwind CSS via `@astrojs/tailwind`
-- `@astrojs/sitemap` for sitemap generation
+- A build hook for sitemap generation and SEO checks
 - TypeScript
 - GitHub version control
 - Cloudflare Pages hosting
@@ -51,7 +51,7 @@ public/
   images/       Optimised site images, grouped by section
                 (hero, about, services, gallery, reviews, og, …)
   videos/       Optimised tour videos
-  favicon.svg, robots.txt, sitemap.xml
+  favicon.svg, robots.txt, _headers
 archive/        Raw source originals + retired assets (not used by the build)
 ```
 
@@ -72,6 +72,12 @@ Optimised, web-ready media lives in `public/images/<section>/` and `public/video
 
 Raw originals (WhatsApp exports, full-size portraits, unedited clips) are **kept locally and out of git** — see the `.gitignore` rules for `new videos*/` and `*new images/`. Retired or unsorted source files live in `archive/`. Only add optimised copies to `public/`.
 
+## Search and image checks
+
+Running `npm run build` generates responsive WebP files in `dist/photos/` and a page and image sitemap at `dist/sitemap.xml`. The original public image URLs remain available. Use `Photo.astro` for local content photos and pass the layout the same breadcrumb label and FAQ array shown on the page.
+
+`scripts/seo.mjs` reads the built HTML, checks metadata, internal pages and anchors, image variants and JSON-LD, and excludes the error page from the sitemap. The Cloudflare preview has a host-specific noindex rule in `public/_headers`.
+
 ## Styling
 
 Tailwind is configured in `tailwind.config.mjs` with a project theme:
@@ -90,8 +96,8 @@ Cloudflare Pages deploys automatically from the connected GitHub repository.
 - Build command: `npm run build`
 - Build output directory: `dist`
 - Root directory: `/`
-- Node.js version: `18` or later
-- Production branch: `main`
+- Node.js version: `22` or later
+- Production branch: `master`
 
 The configured production site is `https://www.yournigeriaguide.com`. Do not commit local `.env` files.
 
@@ -106,7 +112,7 @@ git commit -m "Update Your Nigeria Guide"
 git push
 ```
 
-Cloudflare Pages builds and deploys the pushed commit from `main`.
+Cloudflare Pages builds and deploys the pushed commit from `master`.
 
 ## Links
 
